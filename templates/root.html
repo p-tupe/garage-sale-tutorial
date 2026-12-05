@@ -4,49 +4,80 @@
   <head>
     <title>Garage Sale</title>
     <style>
-      main {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1em;
-        align-items: center;
-        justify-content: center;
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+    }
+
+    .masonry {
+      display: grid;
+      grid-template-areas: "col col col col col";
+      grid-auto-columns: 20%;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+
+    img {
+      max-width: 100%;
+      cursor: pointer;
+        border-right: 24px solid black;
+        border-left: 24px solid black;
+        border-top: 12px solid black;
+        border-bottom: 12px solid black;
+    }
+
+
+    @media (width < 1024px) {
+      .masonry {
+        display: grid;
+        grid-template-areas: "col col";
+        grid-auto-columns: 50%;
+      margin-top: 6px;
+      margin-bottom: 6px;
       }
 
       img {
-        max-width: 100%;
-        cursor: pointer;
+        border-right: 12px solid black;
+        border-left: 12px solid black;
+        border-top: 6px solid black;
+        border-bottom: 6px solid black;
       }
+    }
 
-      div.modal {
-        width:100vw;
-        height:100vh;
-        position:fixed;
-        top:0;
-        left:0;
-        cursor: zoom-out;
-        transform: scale(2);
-      }
+    .reserved {
+      text-decoration: strikethrough;
+    }
+
+    div.modal {
+      width:100vw;
+      height:100vh;
+      position:fixed;
+      top:0;
+      left:0;
+      cursor: zoom-out;
+    }
     </style>
   </head>
 
   <body>
-    <main>
+    <main class="masonry">
       {% for d in data %}
-      <div style="max-width: 300px">
-        <h3>{{d.name}}</h3>
-        <img onclick="enlarge(this)" src="{{d.src}}" alt="{{d.name}}" loading="lazy" />
-        <p>{{d.desc}}</p>
-      </div>
+      <img style="" onclick="enlarge(this)" src="{{d.src}}" alt="{{d.name}}" loading="lazy" />
       {% endfor %}
     </main>
 
+    <div class="modal" onclick="this.hidden = true" hidden>
+
+    </div>
+
     <script>
+    const modal = document.querySelector("div.modal");
+
     function enlarge(e) {
-      const div = document.createElement('div');
-      div.classList.add("modal");
-      div.style.background = "rgba(0,0,0,0.8) url('"+e.attributes["src"].value+".png') no-repeat center";
-      div.addEventListener('click', div.remove);
-      document.body.append(div);
+      modal.style.background = "rgba(0,0,0,0.8) url('"+e.attributes["src"].value+"') no-repeat center";
+      modal.style.backgroundSize = "contain";
+      modal.hidden = false;
     }
     </script>
 
