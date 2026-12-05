@@ -1,10 +1,11 @@
 <!doctype html>
 <html>
 
-  <head>
-    <title>Garage Sale</title>
-    <style>
-    html, body {
+<head>
+  <title>Garage Sale</title>
+  <style>
+    html,
+    body {
       margin: 0;
       padding: 0;
       background: black;
@@ -14,27 +15,26 @@
       display: grid;
       grid-template-areas: "col col col col col";
       grid-auto-columns: 20%;
-      margin-top: 12px;
-      margin-bottom: 12px;
+      padding-top: 12px;
+      padding-bottom: 12px;
     }
 
     img {
       max-width: 100%;
       cursor: pointer;
-        border-right: 24px solid black;
-        border-left: 24px solid black;
-        border-top: 12px solid black;
-        border-bottom: 12px solid black;
+      border-right: 24px solid black;
+      border-left: 24px solid black;
+      border-top: 12px solid black;
+      border-bottom: 12px solid black;
     }
-
 
     @media (width < 1024px) {
       .masonry {
         display: grid;
         grid-template-areas: "col col";
         grid-auto-columns: 50%;
-      margin-top: 6px;
-      margin-bottom: 6px;
+        padding-top: 6px;
+        padding-bottom: 6px;
       }
 
       img {
@@ -50,37 +50,40 @@
     }
 
     div.modal {
-      width:100vw;
-      height:100vh;
-      position:fixed;
-      top:0;
-      left:0;
+      position: fixed;
+      inset: 0;
       cursor: zoom-out;
     }
-    </style>
-  </head>
+  </style>
+</head>
 
-  <body>
-    <main class="masonry">
-      {% for d in data %}
-      <img style="" onclick="enlarge(this)" src="{{d.src}}" alt="{{d.name}}" loading="lazy" />
-      {% endfor %}
-    </main>
+<body>
+  <main class="masonry">
+    {% for d in data %}
+    <img style="" onclick="openModal(this)" src="{{d.src}}" alt="{{d.name}}" loading="lazy" />
+    {% endfor %}
+  </main>
 
-    <div class="modal" onclick="this.hidden = true" hidden>
+  <div class="modal" onclick="closeModal(this)" hidden></div>
 
-    </div>
-
-    <script>
+  <script>
     const modal = document.querySelector("div.modal");
 
-    function enlarge(e) {
-      modal.style.background = "rgba(0,0,0,0.8) url('"+e.attributes["src"].value+"') no-repeat center";
+    function closeModal(e) {
+      e.hidden = true;
+      document.body.style.overflow = "inherit";
+    }
+
+    function openModal(e) {
+      modal.style.background =
+        "rgba(0,0,0,1) url('" +
+        e.attributes["src"].value +
+        "') no-repeat center";
       modal.style.backgroundSize = "contain";
       modal.hidden = false;
+      document.body.style.overflow = "hidden";
     }
-    </script>
-
-  </body>
+  </script>
+</body>
 
 </html>
