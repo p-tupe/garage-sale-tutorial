@@ -23,7 +23,7 @@ struct Item {
     src: String,
     // desc: String,
     name: String,
-    // reserved: Option<String>,
+    reserved: Option<String>,
 }
 
 #[derive(Deserialize)]
